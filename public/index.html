@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key System</title>
+<style>
+body{background:#0f1117;color:white;font-family:Arial;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.box{background:#1b2230;padding:25px;border-radius:18px;width:420px}
+button,input{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:none}
+#key,#status{margin-top:10px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Universal Key System</h2>
+<button onclick="gen()">Generate Key</button>
+<div id="key">No key yet</div>
+
+<input id="k" placeholder="Enter key">
+<button onclick="verify()">Verify Key</button>
+<div id="status"></div>
+</div>
+
+<script>
+async function gen(){
+ const r=await fetch('/api/generate',{method:'POST'});
+ const d=await r.json();
+ document.getElementById('key').innerText=d.key;
+}
+
+async function verify(){
+ const key=document.getElementById('k').value;
+ const r=await fetch('/api/verify',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({key})
+ });
+ const d=await r.json();
+ document.getElementById('status').innerText='Status: '+d.status;
+}
+</script>
+</body>
+</html>
